@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista Áurea</title>
+  <style>
+    /* Fondo negro y centrado */
+    body {
+      margin: 0;
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .eye-container {
+      display: flex;
+      gap: 20px; /* Espacio entre los ojos */
+    }
+
+    .eye {
+      width: 150px;
+      height: 70px;
+      background-color: #1a1a1a;
+      border-radius: 50% / 60%;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      border: none;
+      box-shadow: 0 0 25px rgba(255, 100, 0, 0.8),
+                  0 0 50px rgba(255, 100, 0, 0.5);
+      transform: scaleY(0.1);
+      animation: openEye 2s forwards ease-out;
+      transform-origin: center center;
+    }
+
+    .pupil {
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle at center, #ffffff 0%, #ff8c00 40%, #ff4500 70%, #8b0000 100%);
+      border-radius: 50%;
+      position: absolute;
+      z-index: 1;
+      border: none;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    @keyframes openEye {
+      0% {
+        transform: scaleY(0.1);
+        opacity: 0.5;
+      }
+      100% {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="eye-container">
+    <div class="eye">
+      <div class="pupil"></div>
+    </div>
+    <div class="eye">
+      <div class="pupil"></div>
+    </div>
+  </div>
+
+  <script>
+    // Sonido del fénix
+    const sonido = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_77f1b671e4.mp3?filename=firebird-112397.mp3");
+
+    document.body.addEventListener("click", () => {
+      sonido.play();
+    });
+
+    // Después de 5 segundos, pasar a presentación.html
+    setTimeout(() => {
+      document.body.classList.add("fade-out");
+      setTimeout(() => {
+        window.location.href = "presentacion.html";
+      }, 2000);
+    }, 5000);
+  </script>
+</body>
+</html>

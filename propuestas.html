@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuestas Áureas</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      background-color: #000;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Logo como marca de agua */
+    body::before {
+      content: "";
+      background: url('logo.png') no-repeat center;
+      background-size: 40%;
+      opacity: 0.05;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      position: absolute;
+      z-index: 0;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-top: 50px;
+      color: #d4af37;
+      text-align: center;
+      z-index: 1;
+      animation: brillo 3s infinite alternate;
+    }
+
+    @keyframes brillo {
+      from { text-shadow: 0 0 10px #d4af37; }
+      to { text-shadow: 0 0 25px #ffdf00; }
+    }
+
+    .contenedor-propuestas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      width: 90%;
+      max-width: 1200px;
+      margin: 40px 0;
+      z-index: 1;
+    }
+
+    /* Flip Card */
+    .flip-card {
+      background-color: transparent;
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 350px;
+      text-align: center;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flip-card:hover .flip-card-inner,
+    .flip-card:active .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .flip-card-front {
+      background: #001f3f;
+      border: 2px solid #d4af37;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flip-card-back {
+      background: #001f3f;
+      color: white;
+      transform: rotateY(180deg);
+      border: 2px solid #d4af37;
+      overflow-y: auto;
+    }
+
+    .flip-card-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .flip-card-title {
+      font-weight: bold;
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #ffd700;
+    }
+
+    .flip-card-back p {
+      margin: 5px 0;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    /* Animaciones de imágenes o emojis */
+    .emoji {
+      font-size: 50px;
+      animation: bounce 2s infinite alternate;
+      margin: 10px 0;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+
+    /* Botón Siguiente */
+    .btn-siguiente {
+      background-color: #001f3f;
+      color: #ffd700;
+      border: 2px solid #ffd700;
+      padding: 15px 30px;
+      font-size: 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 50px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: pulse 2s infinite alternate;
+    }
+
+    .btn-siguiente span {
+      display: inline-block;
+      animation: moveArrow 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { box-shadow: 0 0 10px #ffd700; }
+      to { box-shadow: 0 0 25px #ffdf00; }
+    }
+
+    @keyframes moveArrow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(10px); }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      .flip-card-icon { font-size: 35px; }
+      .flip-card-back p { font-size: 13px; }
+      .flip-card-inner { min-height: 400px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>💛 Propuestas Áureas 💛</h1>
+
+  <div class="contenedor-propuestas">
+
+    <!-- Propuesta 1 -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <div class="flip-card-icon emoji">🎬</div>
+          <div class="flip-card-title">Desafío Áurea de la Buena Convivencia</div>
+          <div>Competencia entre aulas promoviendo respeto y empatía con el "Termómetro de la Buena Convivencia".</div>
+        </div>
+        <div class="flip-card-back">
+          <p>Los salones van sumando puntos de 10 a 30 según las buenas acciones que realicen, reflejadas en el "Termómetro de la Buena Convivencia". Cada grado participa creando microvideos tipo TikTok mostrando situaciones reales y cómo resolverlas positivamente. Se proyectan en tutoría y se premian las aulas más creativas. Recursos: celulares, carteles y proyector. Encargados: Alcaldesa, regidores y tutores. Inversión: S/250.</p>
+          <p>Objetivo: Promover respeto, empatía y convivencia positiva en toda la comunidad educativa.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Propuesta 2 -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <div class="flip-card-icon emoji">🌿</div>
+          <div class="flip-card-title">Reto Áurea del Reciclaje</div>
+          <div>Concursos de reciclaje entre aulas fomentando conciencia ecológica.</div>
+        </div>
+        <div class="flip-card-back">
+          <p>Los alumnos decoran sus tachos de reciclaje y se premian los salones con mejor desempeño ambiental. Recursos: materiales reciclables, cartones, bolsas ecológicas y premios simbólicos. Encargados: Regidores de Ambiente y Educación, tutores y alcaldesa.</p>
+          <p>Objetivo: Promover responsabilidad compartida y trabajo colaborativo en toda la comunidad educativa.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Propuesta 3 -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <div class="flip-card-icon emoji">🍿</div>
+          <div class="flip-card-title">Venta Áurea de Canchita</div>
+          <div>Proyecto emprendedor para financiar las demás propuestas del Municipio Escolar.</div>
+        </div>
+        <div class="flip-card-back">
+          <p>Se venden bolsitas de canchita en recreos para financiar premios y materiales de otras propuestas. Cada venta genera S/65 de ganancia neta y en total anual S/520. Encargados: Regidor de Emprendimiento, tesorera y Alcaldesa.</p>
+          <p>Objetivo: Fomentar espíritu emprendedor y sostenibilidad del municipio.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Propuesta 4 -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <div class="flip-card-icon emoji">🤟</div>
+          <div class="flip-card-title">Manos que Hablan</div>
+          <div>Talleres de lengua de señas e inclusión escolar.</div>
+        </div>
+        <div class="flip-card-back">
+          <p>Talleres y charlas sobre inclusión y lenguaje de señas, para fomentar respeto y comunicación. Se realizan en polideportivo o aula interactiva. Recursos: proyector, hojas de aprendizaje y expertos invitados.</p>
+          <p>Objetivo: Promover inclusión y empatía entre todos los estudiantes. Encargados: Municipio Escolar, Educadores de apoyo y Sra. Linda Hu de Wu.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="btn-siguiente" onclick="irVoto()">Siguiente: Voto Responsable <span>➡️</span></button>
+
+  <script>
+    function irVoto() {
+      window.location.href = "voto.html";
+    }
+  </script>
+
+</body>
+</html>

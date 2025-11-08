@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integrantes – Lista Áurea</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #0a0a0a, #1b0f00, #000);
+      color: #FFD700;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1 {
+      margin-top: 50px;
+      font-size: 45px;
+      letter-spacing: 2px;
+      color: #ffeb8a;
+      text-shadow: 0 0 20px #ffb300, 0 0 40px #ff9100;
+      animation: aparecer 2s ease forwards;
+    }
+
+    /* Fondo animado de partículas */
+    .particle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: gold;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: flotar 8s infinite ease-in-out;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-800px) scale(0.3); opacity: 0; }
+    }
+
+    .contenedor {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 40px;
+      padding: 0 20px 80px;
+    }
+
+    .tarjeta {
+      background: linear-gradient(145deg, rgba(255, 215, 0, 0.15), rgba(255, 140, 0, 0.1));
+      border: 2px solid #ffcc33;
+      border-radius: 20px;
+      width: 240px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+      transition: 0.4s;
+      animation: aparecerTarjeta 1s forwards;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    .tarjeta:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 35px rgba(255, 200, 0, 0.8);
+      background: linear-gradient(145deg, rgba(255, 200, 0, 0.25), rgba(255, 140, 0, 0.15));
+    }
+
+    img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid gold;
+      margin-bottom: 15px;
+      box-shadow: 0 0 20px rgba(255, 200, 0, 0.6);
+    }
+
+    h3 {
+      margin: 10px 0 5px;
+      font-size: 19px;
+      color: #fff7d1;
+    }
+
+    p {
+      font-size: 15px;
+      color: #ffe082;
+    }
+
+    button {
+      margin-top: 40px;
+      padding: 12px 25px;
+      border: 2px solid gold;
+      background: transparent;
+      color: gold;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      animation: aparecer 3s ease forwards;
+    }
+
+    button:hover {
+      background: gold;
+      color: black;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes aparecerTarjeta {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fondo tenue del logo */
+    .fondo-fenix {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("logo.png") center/contain no-repeat;
+      opacity: 0.06;
+      z-index: -1;
+      animation: brillo 6s infinite alternate;
+    }
+
+    @keyframes brillo {
+      from { opacity: 0.04; }
+      to { opacity: 0.1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="fondo-fenix"></div>
+
+  <h1>✨ Nuestras Integrantes ✨</h1>
+
+  <div class="contenedor">
+
+    <div class="tarjeta">
+      <img src="https://via.placeholder.com/120x120.png?text=Mariana" alt="Mariana Marcelo">
+      <h3>Mariana Marcelo</h3>
+      <p><b>Alcaldesa (4°G)</b></p>
+      <p>Representa a todos los estudiantes, lidera las reuniones del Municipio Escolar y coordina con las autoridades del colegio para ejecutar los proyectos y propuestas.</p>
+    </div>
+
+    <div class="tarjeta">
+      <img src="https://via.placeholder.com/120x120.png?text=Katthe" alt="Katthe Godínez">
+      <h3>Katthe Godínez</h3>
+      <p><b>Teniente Alcaldesa (3°G)</b></p>
+      <p>Apoya directamente a la alcaldesa, asume su lugar cuando es necesario y supervisa el cumplimiento de las actividades del municipio.</p>
+    </div>
+
+    <div class="tarjeta">
+      <img src="https://via.placeholder.com/120x120.png?text=Keyla" alt="Keyla Monzón">
+      <h3>Keyla Monzón</h3>
+      <p><b>Regidora de Ambiente y Salud (4°B)</b></p>
+      <p>Promueve campañas ecológicas y de bienestar, fomentando hábitos saludables y el cuidado del entorno escolar.</p>
+    </div>
+
+    <div class="tarjeta">
+      <img src="https://via.placeholder.com/120x120.png?text=Valentina" alt="Valentina Tineo">
+      <h3>Valentina Tineo</h3>
+      <p><b>Regidora de Emprendimiento (4°B)</b></p>
+      <p>Organiza talleres y actividades que desarrollan la creatividad, el liderazgo y el espíritu emprendedor de los estudiantes.</p>
+    </div>
+
+    <div class="tarjeta">
+      <img src="https://via.placeholder.com/120x120.png?text=Bianca" alt="Bianca Cabanillas">
+      <h3>Bianca Cabanillas</h3>
+      <p><b>Regidora de Deportes (4°G)</b></p>
+      <p>Incentiva la participación en actividades deportivas y recreativas para fortalecer el trabajo en equipo y la vida saludable.</p>
+    </div>
+
+    <div class="tarjeta">
+      <img src="https://via.placeholder.com/120x120.png?text=Víctor" alt="Víctor">
+      <h3>Víctor</h3>
+      <p><b>Regidor de Comunicación (2°E)</b></p>
+      <p>Se encarga de difundir las actividades del Municipio Escolar, mantener informada a la comunidad y reforzar los valores de unión y participación.</p>
+    </div>
+
+    <div class="tarjeta">
+      <img src="https://via.placeholder.com/120x120.png?text=Próximamente" alt="Integrante futura">
+      <h3>Integrante Especial</h3>
+      <p><b>Apoyo Creativo</b></p>
+      <p>Colabora en la creación de ideas y apoya en la organización de los eventos de la lista Áurea.</p>
+    </div>
+
+  </div>
+
+  <button onclick="window.location.href='objetivos.html'">➡️ Ver nuestra Visión y Misión</button>
+
+  <script>
+    // Generar partículas doradas
+    for (let i = 0; i < 50; i++) {
+      const p = document.createElement("div");
+      p.classList.add("particle");
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.top = Math.random() * 100 + "vh";
+      p.style.animationDelay = Math.random() * 5 + "s";
+      document.body.appendChild(p);
+    }
+  </script>
+
+</body>
+</html>

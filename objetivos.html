@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visión y Misión – Lista Áurea</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #ffffff, #fff8e1, #ffecb3);
+      color: #333;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      text-align: center;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 45px;
+      color: #ffb300;
+      margin-top: 50px;
+      text-shadow: 0 0 15px rgba(255, 165, 0, 0.3);
+      animation: aparecer 1.5s ease forwards;
+    }
+
+    .contenedor {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 40px;
+      margin: 50px auto;
+      max-width: 1000px;
+      padding: 0 20px;
+    }
+
+    .tarjeta {
+      background: #fffaf0;
+      border: 2px solid #ffcc66;
+      border-radius: 20px;
+      padding: 30px;
+      flex: 1 1 400px;
+      box-shadow: 0 0 25px rgba(255, 193, 7, 0.2);
+      transition: transform 0.4s, box-shadow 0.4s;
+      animation: aparecerTarjeta 2s ease forwards;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .tarjeta:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(255, 171, 64, 0.4);
+      background: linear-gradient(180deg, #fff, #fff8e1);
+    }
+
+    h2 {
+      color: #ff9800;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 17px;
+      color: #4b3f00;
+      line-height: 1.6;
+    }
+
+    button {
+      margin: 40px 0;
+      padding: 12px 25px;
+      border: 2px solid #ffb300;
+      background: transparent;
+      color: #ff8f00;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffb300;
+      color: white;
+      box-shadow: 0 0 20px rgba(255, 167, 38, 0.6);
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes aparecerTarjeta {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fondo fénix */
+    .fondo-fenix {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 500px;
+      height: 500px;
+      background: url("logo.png") center/contain no-repeat;
+      opacity: 0.08;
+      animation: mover 8s infinite alternate ease-in-out;
+      z-index: -1;
+    }
+
+    @keyframes mover {
+      from { transform: translateY(0px) scale(1); }
+      to { transform: translateY(-20px) scale(1.05); }
+    }
+
+    /* Efecto partículas suaves */
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle, #ffcc33, #ff8c00);
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: flotar 10s infinite ease-in-out;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(0) scale(1); opacity: 0.9; }
+      100% { transform: translateY(-900px) scale(0.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="fondo-fenix"></div>
+
+  <h1>🌟 Nuestra Visión y Misión 🌟</h1>
+
+  <div class="contenedor">
+    <div class="tarjeta">
+      <h2>✨ Visión</h2>
+      <p>Ser una lista escolar reconocida por su liderazgo, compromiso y capacidad para inspirar a toda la comunidad educativa.  
+      Buscamos encender en cada estudiante la chispa del cambio positivo, la empatía y el trabajo en equipo.</p>
+    </div>
+
+    <div class="tarjeta">
+      <h2>🔥 Misión</h2>
+      <p>Promover iniciativas que fortalezcan la convivencia, el desarrollo personal y la participación activa de todos los estudiantes.  
+      Trabajamos con pasión, creatividad y unión para construir un colegio más solidario, inclusivo y brillante.</p>
+    </div>
+  </div>
+
+  <button onclick="window.location.href='propuestas.html'">➡️ Ver Nuestras Propuestas</button>
+
+  <script>
+    // Generar partículas suaves doradas
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement("div");
+      p.classList.add("particle");
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.top = Math.random() * 100 + "vh";
+      p.style.animationDelay = Math.random() * 8 + "s";
+      document.body.appendChild(p);
+    }
+  </script>
+
+</body>
+</html>

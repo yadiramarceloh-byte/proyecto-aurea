@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros Aliados Estrellas - ¡Brillando Juntos!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%); /* Fondo degradado cálido */
+            color: #4a4a4a;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            overflow-x: hidden; /* Evita barras de desplazamiento horizontales */
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #d35400; /* Naranja vibrante */
+            font-size: 3.5em;
+            text-shadow: 3px 3px 0px rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+            text-align: center;
+            animation: fadeInScale 1s ease-out; /* Animación de entrada para el título */
+        }
+
+        .aliados-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            width: 100%;
+            animation: slideInUp 1s ease-out 0.5s forwards; /* Animación de entrada para las tarjetas */
+            opacity: 0; /* Inicia invisible para la animación */
+        }
+
+        .aliado-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 300px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative; /* Necesario para posicionar las estrellas */
+            overflow: hidden; /* Para contener las estrellas si salen del borde */
+            border: 3px solid transparent;
+            cursor: pointer;
+            perspective: 1000px; /* Para efecto 3D */
+        }
+
+        .aliado-card:hover {
+            transform: translateY(-10px) scale(1.03) rotateY(5deg); /* Efecto de "levantar" y pequeña rotación */
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            border-color: #ff7f50; /* Borde naranja coral al pasar el ratón */
+        }
+
+        .aliado-card h2 {
+            font-family: 'Pacifico', cursive;
+            color: #e67e22;
+            font-size: 2.2em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.6);
+            position: relative; /* Para las estrellas alrededor del nombre */
+            display: inline-block; /* Para que las estrellas se posicionen respecto al texto */
+            padding: 0 10px; /* Espacio para las estrellas */
+        }
+
+        .aliado-card p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #6d6d6d;
+        }
+
+        /* Colores específicos para cada tarjeta */
+        .aliado-card:nth-child(1) { /* Deysi Mejia */
+            background-color: #ffe0b2; /* Amarillo pastel */
+            border-color: #ff9800;
+        }
+        .aliado-card:nth-child(1) h2 { color: #f57c00; }
+
+        .aliado-card:nth-child(2) { /* Fabiola Hernández */
+            background-color: #c8e6c9; /* Verde menta */
+            border-color: #4caf50;
+        }
+        .aliado-card:nth-child(2) h2 { color: #388e3c; }
+
+        .aliado-card:nth-child(3) { /* Linda Hu De Wu */
+            background-color: #bbdefb; /* Azul cielo */
+            border-color: #2196f3;
+        }
+        .aliado-card:nth-child(3) h2 { color: #1976d2; }
+
+        /* Estilos y animaciones de estrellas */
+        .star {
+            position: absolute;
+            background-color: gold;
+            border-radius: 50%; /* Para que las estrellas sean más como puntos brillantes */
+            animation: twinkle 1.5s infinite alternate, floatStar 5s infinite linear;
+            opacity: 0;
+            pointer-events: none; /* Para que no interfieran con el clic */
+        }
+        /* Tamaños y posiciones de estrellas variadas */
+        .star:nth-child(1) { width: 8px; height: 8px; top: 10%; left: 15%; animation-delay: 0s, 0s; }
+        .star:nth-child(2) { width: 6px; height: 6px; top: 25%; right: 10%; animation-delay: 0.3s, 1s; }
+        .star:nth-child(3) { width: 10px; height: 10px; bottom: 15%; left: 30%; animation-delay: 0.6s, 2s; }
+        .star:nth-child(4) { width: 7px; height: 7px; top: 50%; right: 20%; animation-delay: 0.9s, 3s; }
+        .star:nth-child(5) { width: 9px; height: 9px; bottom: 5%; left: 50%; animation-delay: 1.2s, 4s; }
+
+
+        /* Animaciones */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        @keyframes floatStar {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        /* Media Queries para responsividad */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            .aliados-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .aliado-card {
+                width: 90%;
+                padding: 20px;
+            }
+            .aliado-card h2 {
+                font-size: 1.8em;
+            }
+            .aliado-card p {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>¡Nuestros Increíbles Aliados Estrellas!</h1>
+
+    <div class="aliados-container">
+        <div class="aliado-card">
+            <h2>Deysi Mejía <span class="star-wrapper"><span class="star"></span><span class="star"></span></span></h2>
+            <p>Psicóloga especialista en psicología educativa, ayudando a florecer mentes jóvenes y brillantes.</p>
+        </div>
+
+        <div class="aliado-card">
+            <h2>Fabiola Hernández Huallanca <span class="star-wrapper"><span class="star"></span><span class="star"></span></span></h2>
+            <p>Una emprendedora con ideas chispeantes que inspira a todos a perseguir sus sueños.</p>
+        </div>
+
+        <div class="aliado-card">
+            <h2>Linda Hu De Wu <span class="star-wrapper"><span class="star"></span><span class="star"></span></span></h2>
+            <p>Embajadora de la paz y orgullosa ex alumna del colegio, ¡un verdadero ejemplo a seguir!</p>
+        </div>
+    </div>
+</body>
+</html>
